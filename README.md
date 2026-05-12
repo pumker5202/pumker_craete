@@ -94,16 +94,49 @@ Pi는 기존 `robot_ws` + `run_real_sensors.sh` 만 유지. **PC만 이 GitHub�
 
 ---
 
-## 푸시 방법
+## 푸시 방법 (`git push`가 멈춘 것처럼 보일 때)
+
+HTTPS 원격(`https://github.com/...`)은 **처음 push 시 사용자 인증**이 필요합니다.  
+입력 프롬프트가 잘 안 보이면 **아무 반응 없이 대기**한 뒤 `^C`로 끊긴 것처럼 보일 수 있습니다.
+
+### 방법 A — Personal Access Token (PAT, 권장)
+
+1. GitHub 웹 → **Settings → Developer settings → Personal access tokens** 에서 토큰 생성 (repo 권한).
+2. 터미널에서:
 
 ```bash
-cd ~/Desktop/pumker_craete   # 또는 클론한 경로
-git add .
-git commit -m "Add pc_cartographer_bringup and split SLAM README"
+cd ~/Desktop/pumker_craete
+git push https://pumker5202@github.com/pumker5202/pumker_craete.git main
+```
+
+- **Username:** `pumker5202`
+- **Password:** 비밀번호가 아니라 **방금 만든 PAT 문자열**을 붙여 넣기 (입력 시 화면에 안 보이는 것이 정상).
+
+한 번 성공하면 캐시 설정(선택):
+
+```bash
+git config --global credential.helper store
+```
+
+### 방법 B — SSH 원격으로 바꾸기
+
+PC에 SSH 공개키를 GitHub 계정에 등록한 뒤:
+
+```bash
+cd ~/Desktop/pumker_craete
+git remote set-url origin git@github.com:pumker5202/pumker_craete.git
 git push origin main
 ```
 
-`pumker5202` 계정 권한이 있는 환경에서 push 하세요.
+### 이미 커밋만 하면 될 때
+
+```bash
+cd ~/Desktop/pumker_craete
+git status    # ahead 1 이면 이미 커밋됨 → 바로 git push
+git push origin main
+```
+
+`pumker5202` 저장소에 **쓰기 권한**이 있는 계정으로 push 해야 합니다.
 
 ---
 
